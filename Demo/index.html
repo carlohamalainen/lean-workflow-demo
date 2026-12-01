@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>toywork</title>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.1/bundles/datastar.js"></script>
+    <style>
+      :root {
+        --bg: #f6f5f2; --ink: #1f2328; --muted: #6b7280; --line: #d9d6cf; --card: #fff;
+        --run: #d97706; --ok: #15803d; --bad: #b91c1c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #16171a; --ink: #e7e5e0; --muted: #9aa0a6; --line: #34363b; --card: #1f2125; }
+      }
+      body { margin: 2rem auto; max-width: 1200px; padding: 0 1rem; background: var(--bg); color: var(--ink);
+             font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+      h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+      p.lede { color: var(--muted); margin: 0 0 1.25rem; }
+      .bar { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+      button { font: inherit; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 6px;
+               background: var(--card); color: var(--ink); cursor: pointer; }
+      button:hover:not([disabled]) { border-color: var(--ink); }
+      button[disabled] { opacity: .45; cursor: wait; }
+      .status { margin-left: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 1rem;
+              overflow-x: auto; }
+      .col h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+                margin: 0 0 .5rem; font-weight: 600; }
+      .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line);
+              border-radius: 6px; padding: .6rem .7rem; margin-bottom: .6rem; transition: border-color .2s; }
+      .card .label { font-weight: 600; }
+      .card .job, .card .meta { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+      .card .deps { opacity: .8; }
+      .card .out { margin-top: .35rem; font: .75rem/1.35 ui-monospace, monospace; word-break: break-all;
+                   color: var(--muted); }
+      .card.running { border-left-color: var(--run); animation: pulse 1.2s ease-in-out infinite; }
+      .card.done { border-left-color: var(--ok); }
+      .card.failed { border-left-color: var(--bad); }
+      .card.skipped { opacity: .5; }
+      @keyframes pulse { 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--run) 25%, transparent); } }
+      pre.outcome { margin-top: 1rem; padding: .75rem; border: 1px solid var(--line); border-radius: 6px;
+                    background: var(--card); white-space: pre-wrap; }
+      pre.outcome.failed { border-color: var(--bad); }
+      label.durable { display: block; margin-bottom: .9rem; color: var(--muted); }
+      label.durable input { vertical-align: -2px; margin-right: .35rem; }
+      .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 .25rem; }
+      button.danger { color: var(--bad); }
+    </style>
+  </head>
+  <body>
+    <h1>toywork</h1>
+    <p class="lede">An applicative workflow in Lean 4. Pick an executor and watch the same graph run.</p>
+    <label class="durable">
+      <input type="checkbox" data-bind:durable />
+      Durable: journal each finished step to <code>journal/</code>. Crash the server partway
+      through, restart it, and run again with this ticked to resume.
+    </label>
+    <div id="app" data-init="@get('/updates')">Connecting…</div>
+  </body>
+</html>

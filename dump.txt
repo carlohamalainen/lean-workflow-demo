@@ -1,0 +1,42 @@
+@2c653821540 Work.step "overlap:intro.md~intro.md"
+├─ label: @675352a92de8 "overlap:intro.md~intro.md"
+├─ job:   @2c653841110 Job "overlap"  (fields: name, plus pointers to compiled functions)
+└─ input: @2c653770318 Work.ap
+   ├─ fn:  @2c653770300 Work.ap
+   │  ├─ fn:  @2c653782330 Work.pure
+   │  │  └─ value: @2c653760b70  (some value; its type isn't stored)
+   │  └─ arg: @2c653821f00 Work.step "words:intro.md"
+   │     ├─ label: @2c6537b03c0 "words:intro.md"
+   │     ├─ job:   @2c653840230 Job "tokenize"  (fields: name, plus pointers to compiled functions)
+   │     └─ input: @2c653821f20 Work.step "fetch:intro.md"
+   │        ├─ label: @2c6537b0a00 "fetch:intro.md"
+   │        ├─ job:   @2c653840ce8 Job "fetchDoc"  (fields: name, plus pointers to compiled functions)
+   │        └─ input: @2c653782190 Work.pure
+   │           └─ value: @2c653770180  (some value; its type isn't stored)
+   └─ arg: @2c653821f00 Work.step "words:intro.md"  ↑ already shown: a second pointer to the same object
+
+```mermaid
+flowchart TD
+  o2c653821540["step overlap:intro.md~intro.md<br/>@2c653821540"]
+  o2c653821540 -- job --> j2c653841110
+  o2c653821540 -- input --> o2c653770318
+  j2c653841110[/"Job overlap<br/>@2c653841110"/]
+  o2c653770318["ap<br/>@2c653770318"]
+  o2c653770318 -- fn --> o2c653770300
+  o2c653770318 -- arg --> o2c653821f00
+  o2c653770300["ap<br/>@2c653770300"]
+  o2c653770300 -- fn --> o2c653782330
+  o2c653770300 -- arg --> o2c653821f00
+  o2c653782330["pure<br/>@2c653782330"]
+  o2c653782330 -- value --> v2c653760b70(["a value<br/>@2c653760b70"])
+  o2c653821f00["step words:intro.md<br/>@2c653821f00"]
+  o2c653821f00 -- job --> j2c653840230
+  o2c653821f00 -- input --> o2c653821f20
+  j2c653840230[/"Job tokenize<br/>@2c653840230"/]
+  o2c653821f20["step fetch:intro.md<br/>@2c653821f20"]
+  o2c653821f20 -- job --> j2c653840ce8
+  o2c653821f20 -- input --> o2c653782190
+  j2c653840ce8[/"Job fetchDoc<br/>@2c653840ce8"/]
+  o2c653782190["pure<br/>@2c653782190"]
+  o2c653782190 -- value --> v2c653770180(["a value<br/>@2c653770180"])
+```
